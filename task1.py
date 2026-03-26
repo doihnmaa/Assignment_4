@@ -15,5 +15,4 @@ x1=2
 x2=-1.5
 result1 = evaluate_polynomial(my_poly, x1)
 result2 = evaluate_polynomial(my_poly, x2)
-print(f"P({x1}) = {result1}")
-print(f"P({x2}) = {result2}")
+print(f"P({x1}) = {result1} \nP({x2}) = {result2:.2f}")
