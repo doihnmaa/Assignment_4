@@ -5,7 +5,7 @@ def get_successful_students(students_list, passing_score=60):
         name = student["name"]
         scores = student["scores"]
         if all(score >= passing_score for score in scores.values()):
-            avg_score = sum(scores) / len(scores)
+            avg_score = sum(scores.values()) / len(scores)
             successful_students[name] = avg_score
     return successful_students
 
