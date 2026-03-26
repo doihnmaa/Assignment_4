@@ -1,5 +1,16 @@
 def analyze_methods(data):
     report = {}
+    for methods in data:
+        method = methods["method"]
+        error = methods["error"]
+        time = methods["time_ms"]
+        if method not in report:
+            report[method] = {"max_error": error, "total_time_ms": time, "iterations_count":1}
+        else:
+            report[method]["max_error"] = max(error, report[method]["max_error"])
+            report[method]["total_time_ms"] += time
+            report[method]["iterations_count"] += 1
+    return report
 experiments_data = [
 {"method": "Euler", "iteration": 1, "error": 0.15, "time_ms": 1.2},
 {"method": "Runge-Kutta", "iteration": 1, "error": 0.01,"time_ms": 3.5},
