@@ -18,3 +18,10 @@ experiments_data = [
 {"method": "Runge-Kutta", "iteration": 2, "error": 0.008,"time_ms": 3.6},
 {"method": "Euler", "iteration": 3, "error": 0.22,"time_ms": 1.2},
 {"method": "Newton", "iteration": 1, "error": 0.05,"time_ms": 2.1}]
+result = analyze_methods(experiments_data)
+print("Звіт по методах:")
+for method,stats in result.items():
+    print(f"метод: {method}, "
+          f"максимальна похибка: {stats["max_error"]},"
+          f" загальний час: {stats["total_time_ms"]},"
+          f" кількість ітерацій: {stats["iterations_count"]}")
